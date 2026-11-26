@@ -86,3 +86,7 @@ The Hub deployment must provide the matching private signing key through its
 secret configuration; the private key is never stored in this repository. A
 missing signing key, unsigned catalog, stale catalog, or unverified artifact
 fails closed.
+
+## Download availability
+
+Official Hidden Canopy catalog: [Current download availability](https://thehiddencanopy.com/downloads.html#ida-cli-public). Source/build instructions above remain the reference for this repository.
