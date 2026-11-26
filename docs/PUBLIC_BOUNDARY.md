@@ -8,6 +8,12 @@ attestations. The CLI resolves bytes locally and records a local redacted
 receipt. Model bytes, local paths, worker tokens, organization scope, private
 prompts, and private runtime references do not cross the boundary.
 
+The `ida about --json` command emits only static product, installed package
+version, interface and unchecked release status. It does not resolve workspaces,
+read model inventories, or contact the network. A user may save and manually
+select this record in a compatible local read-only viewer; it is not a live
+connection or a release verification.
+
 The public explanation command searches the bundled public documentation
 snapshot. Workbook generation and private explanatory systems are not part of
 this repository.

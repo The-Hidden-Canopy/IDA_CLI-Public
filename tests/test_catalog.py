@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import json
 import urllib.request
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -44,11 +45,12 @@ def catalog_entry(*, status: str = "supported", digest: str | None = "a" * 64) -
 
 
 def unsigned_catalog(entry: dict | None = None) -> dict:
+    now = datetime.now(UTC)
     return {
         "schema_version": "ask-ida-cli-dependency-catalog.v1",
         "catalog_version": "test-1",
-        "issued_at": "2026-09-05T00:00:00Z",
-        "expires_at": "2026-10-05T00:00:00Z",
+        "issued_at": (now - timedelta(days=1)).isoformat(),
+        "expires_at": (now + timedelta(days=30)).isoformat(),
         "public_hosts": ["huggingface.co"],
         "cli_releases": [{
             "version": "0.2.0",
@@ -130,7 +132,7 @@ def test_future_or_inverted_catalog_timestamps_are_rejected() -> None:
         load_catalog_bytes(payload)
 
     inverted = unsigned_catalog()
-    inverted["expires_at"] = "2026-09-04T00:00:00Z"
+    inverted["expires_at"] = (datetime.fromisoformat(inverted["issued_at"]) - timedelta(days=1)).isoformat()
     payload, _ = signed(inverted)
     with pytest.raises(CatalogError, match="expired"):
         load_catalog_bytes(payload)

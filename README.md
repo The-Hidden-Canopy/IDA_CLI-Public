@@ -19,7 +19,10 @@ Hub does not receive model bytes or local paths.
 Run `ida --version` to print the installed version. `ida status` reports
 local state without network access. `ida status --json` emits structured
 local status for automation; it includes local directory paths. `ida --help`
-lists commands. For public documentation, use `ida explain <query>` offline.
+lists commands. Use `ida about --json` for static, path-free application
+metadata: product, version, interface, and whether release status was checked.
+It does not resolve a workspace or inspect models. For public documentation,
+use `ida explain <query>` offline.
 
 This is a command-oriented public source package, not an interactive desktop
 application or standalone executable. It runs independently of THCSetup.

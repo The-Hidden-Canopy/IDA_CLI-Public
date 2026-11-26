@@ -39,6 +39,8 @@ def build_parser() -> argparse.ArgumentParser:
     def add_json_flag(child: argparse.ArgumentParser) -> None:
         child.add_argument("--json", dest="json", action="store_true", default=argparse.SUPPRESS, help="emit JSON")
 
+    about = commands.add_parser("about", help="show path-free public application metadata")
+    add_json_flag(about)
     status = commands.add_parser("status", help="show local public CLI state")
     add_json_flag(status)
     catalog = commands.add_parser("catalog", help="fetch and verify the public Hub catalog")
@@ -118,6 +120,16 @@ def _emit(value: Any, *, as_json: bool, human: str | None = None) -> None:
 
 
 def _run(args: argparse.Namespace) -> int:
+    if args.command == "about":
+        value = {
+            "schema": "ida-cli-about.v1",
+            "product": "IDA_CLI-Public",
+            "version": __version__,
+            "interface": "command_line",
+            "release_status": "not_checked",
+        }
+        _emit(value, as_json=args.json, human=f"IDA_CLI-Public {__version__}\nRelease status: not checked")
+        return 0
     settings = _settings(args)
     if args.command == "status":
         value = {
