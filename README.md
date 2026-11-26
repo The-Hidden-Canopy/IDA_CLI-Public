@@ -14,6 +14,18 @@ Hub does not receive model bytes or local paths.
 - [IDA_CLI-Public release notes](https://thehiddencanopy.com/updates.html#release-notes)
 - [Support IDA_CLI-Public](https://thehiddencanopy.com/flight-deck.html#support)
 
+## Start here
+
+Run `ida --version` to print the installed version. `ida status` reports
+local state without network access. `ida status --json` emits structured
+local status for automation; it includes local directory paths. `ida --help`
+lists commands. For public documentation, use `ida explain <query>` offline.
+
+This is a command-oriented public source package, not an interactive desktop
+application or standalone executable. It runs independently of THCSetup.
+Use the Public Hub overview and release notes above for availability; no
+application update check or download happens in the background.
+
 ## Commands
 
 ```text

@@ -21,7 +21,13 @@ from .telemetry import load_share_bundle, share_kernel_telemetry
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="ida", description="Public local-first Ask IDA CLI.")
+    parser = argparse.ArgumentParser(
+        prog="ida",
+        description="Public local-first Ask IDA CLI.",
+        epilog=("Start with ida status (offline) or ida explain <query> (bundled public docs). "
+                "Network use requires an explicit network command. "
+                "No application update check runs in the background."),
+    )
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--root", help="local CLI root")
     parser.add_argument("--model-root", help="local model root")
@@ -125,7 +131,12 @@ def _run(args: argparse.Namespace) -> int:
             "private_runtime": "not_available_in_public_cli",
             "models": list_local_models(settings.model_root),
         }
-        _emit(value, as_json=args.json, human=f"IDA_CLI-Public {__version__}\nModels: {len(value['models'])}")
+        _emit(
+            value, as_json=args.json,
+            human=(f"IDA_CLI-Public {__version__}\nModels: {len(value['models'])}"
+                   "\nNetwork: offline status; network commands are explicit."
+                   "\nScope: public CLI; private runtime not included."),
+        )
         return 0
     if args.command == "telemetry":
         if args.telemetry_command == "status":

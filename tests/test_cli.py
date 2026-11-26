@@ -14,6 +14,14 @@ def test_status_is_local_and_does_not_need_catalog(tmp_path: Path, capsys) -> No
     assert payload["private_runtime"] == "not_available_in_public_cli"
 
 
+def test_status_human_output_describes_offline_public_scope(tmp_path: Path, capsys) -> None:
+    assert main(["--root", str(tmp_path), "status"]) == 0
+    output = capsys.readouterr().out
+    assert "Models: 0" in output
+    assert "Network: offline status" in output
+    assert "Scope: public CLI; private runtime not included." in output
+
+
 def test_public_documentation_explanation_is_bundled(capsys) -> None:
     assert main(["explain", "private", "boundary", "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
