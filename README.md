@@ -1,5 +1,23 @@
 # IDA_CLI-Public
 
+[English](#english-overview) · [简体中文](#简体中文) · [日本語](#日本語) · [Français](#français)
+
+### English overview
+
+Ask IDA’s public command-line interface lets users inspect local status, read documentation offline, and manage model artifacts. The public CLI is separate from private Hub services and runtime code.
+
+### 简体中文
+
+这是 Ask IDA 的公开命令行界面，可查看本地状态、离线阅读文档并管理模型文件。公开 CLI 与非公开的 Hub 服务及运行时代码分开。
+
+### 日本語
+
+Ask IDA の公開 CLI では、ローカルの状態確認、オフラインでのドキュメント閲覧、モデルファイルの管理ができます。公開 CLI は、非公開の Hub サービスやランタイムコードとは別です。
+
+### Français
+
+L’interface en ligne de commande publique d’Ask IDA permet de consulter l’état local, de lire la documentation hors ligne et de gérer les fichiers de modèles. Elle est distincte des services privés du Hub et de son code d’exécution non public.
+
 The public, local-first Ask IDA command-line interface.
 
 This repository contains the regular user-facing CLI surface. Proprietary Hub
