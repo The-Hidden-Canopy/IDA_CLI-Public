@@ -32,6 +32,32 @@ Hub does not receive model bytes or local paths.
 - [IDA_CLI-Public release notes](https://thehiddencanopy.com/updates.html#release-notes)
 - [Support IDA_CLI-Public](https://thehiddencanopy.com/flight-deck.html#support)
 
+## Install from source
+
+You need Git and Python 3.11 or newer. In PowerShell:
+
+```powershell
+git clone https://github.com/The-Hidden-Canopy/IDA_CLI-Public.git
+cd IDA_CLI-Public
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\ida.exe --version
+.\.venv\Scripts\ida.exe status
+.\.venv\Scripts\ida.exe explain local
+```
+
+On macOS or Linux, after cloning and entering the directory, use
+`python3 -m venv .venv`, `.venv/bin/python -m pip install .`, and
+`.venv/bin/ida` for the commands above. Installation may need network access
+for the Python build tools and the base `cryptography` dependency; an offline
+install requires those packages to have been provisioned separately.
+
+After installation, `--version`, `status`, and `explain` need no model and
+do not contact the network. The `ida` examples below assume the virtual
+environment is activated or its Scripts/bin directory is on PATH. The CLI is a
+source package; see the download availability link below for packaged
+distribution status.
+
 ## Start here
 
 Run `ida --version` to print the installed version. `ida status` reports
@@ -90,13 +116,16 @@ Experimental model IDs are allowed only from the configured public host
 allowlist, initially Hugging Face. They are not supported capability claims;
 support is provided only when the maintainers can reproduce the request.
 
-Install the base CLI with the normal Python package tool. Local inference and
-downloads use the optional runtime extra:
+Local inference and downloads additionally require the optional runtime extra.
+From the same source directory, use the virtual environment's Python:
 
-```text
-python -m pip install -e ".[runtime]"
-ida status
+```powershell
+.\.venv\Scripts\python.exe -m pip install ".[runtime]"
 ```
+
+On macOS or Linux, use `.venv/bin/python -m pip install ".[runtime]"` instead.
+Installing this extra may download substantial dependencies. It does not supply
+a model: `ida ask` requires a compatible model already on the local machine.
 
 `ida ask` accepts either a complete local model directory or the name of a
 complete directory beneath the configured public model root. It never resolves
